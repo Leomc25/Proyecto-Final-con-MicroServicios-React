@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Card from 'react-bootstrap/Card';
-import Button from 'react-bootstrap/Button';
+import {
+    LogOut,
+    Users,
+    UserX,
+    Eye,
+    ClipboardCheck,
+    UserCircle,
+    Layers,
+    Wind,
+    Leaf,
+    Database
+} from 'lucide-react';
+import api from '../servicios/api';
 
- 
 function Principal() {
     const navigate = useNavigate();
     const [nombreUsuario, setNombreUsuario] = useState('');
@@ -15,14 +22,20 @@ function Principal() {
     useEffect(() => {
         // Recuperamos los datos del localStorage que guardamos en el Login
         const usuario = localStorage.getItem('usuario_nombre');
+        const token = localStorage.getItem('jwt_token');
+        const rol = localStorage.getItem('usuario_rol');
 
-        if (!usuario) {
-            // Si no hay sesión, mandamos al login
+        if (!usuario || !token) {
+            // Si no hay sesión ni JWT válido, limpiamos y mandamos al login
+            localStorage.clear();
             navigate('/');
         } else {
             setNombreUsuario(usuario);
-            // Verificamos si es admin para mostrar las 4 cards
-            setEsAdmin(usuario.toLowerCase() === 'admin');
+            // Verificamos por rol ADMIN (o nombre 'admin') para mostrar las 4 cards
+            setEsAdmin(
+                (rol && rol.toUpperCase() === 'ADMIN') ||
+                usuario.toLowerCase() === 'admin'
+            );
         }
     }, [navigate]);
 
@@ -42,7 +55,7 @@ function Principal() {
                 // 1. Borramos en el servidor
                 await api.delete(`/tareas-rest/${id}`);
 
-                //  Refrescamos la lista para que desaparezca de la tabla
+                // Refrescamos la lista para que desaparezca de la tabla
                 cargarTareas();
 
                 alert("Tarea eliminada y auditada correctamente");
@@ -61,7 +74,7 @@ function Principal() {
             // 2. Limpiamos el formulario
             setNuevaTarea({ titulo: '', descripcion: '' });
 
-            // 3.  Refrescamos la lista para que aparezca la nueva
+            // 3. Refrescamos la lista para que aparezca la nueva
             cargarTareas();
         } catch (error) {
             console.error("Error al guardar", error);
@@ -69,113 +82,157 @@ function Principal() {
     };
 
     return (
-        <div className="d-flex flex-column min-vh-100 bg-light">
-            {/* Header / Barra de Navegación Simple */}
-            <header className="bg-white shadow-sm py-3 mb-5">
-                <Container className="d-flex justify-content-between align-items-center">
-                    <h4 className="text-primary mb-0 fw-bold">Panel Principal</h4>
-                    <Button variant="outline-danger" size="sm" onClick={handleLogout}>
-                        <i className="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
-                    </Button>
-                </Container>
+        <div className="relative min-h-screen flex flex-col overflow-hidden bg-[#070b14] text-slate-100">
+            {/* Resplandores ambientales coherentes con el Login */}
+            <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
+
+            {/* Header / Barra de Navegación Glassmorphic */}
+            <header className="relative z-10 bg-slate-900/65 backdrop-blur-xl border-b border-white/10 py-3.5 mb-10">
+                <div className="max-w-6xl mx-auto px-4 flex justify-between items-center">
+                    <h4 className="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-cyan-300 to-indigo-400 bg-clip-text text-transparent m-0">
+                        Panel Principal
+                    </h4>
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-medium text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 transition cursor-pointer"
+                    >
+                        <LogOut className="w-4 h-4" />
+                        Cerrar Sesión
+                    </button>
+                </div>
             </header>
 
-            <Container className="flex-grow-1">
-                <div className="text-center mb-5">
-                    <h2 className="fw-light">Bienvenido, <span className="fw-bold text-dark">{nombreUsuario}</span></h2>
-                    <p className="text-muted">Selecciona una opción para comenzar a trabajar.</p>
+            {/* Contenido principal */}
+            <main className="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4">
+                <div className="text-center mb-10">
+                    <h2 className="text-2xl sm:text-3xl font-light text-slate-200">
+                        Bienvenido,{' '}
+                        <span className="font-bold text-white">{nombreUsuario}</span>
+                    </h2>
+                    <p className="text-sm text-slate-400 mt-1.5">
+                        Selecciona una opción para comenzar a trabajar.
+                    </p>
                 </div>
 
-                <Row className="g-4 justify-content-center">
+                {/* Grid de tarjetas: botones alineados en la base con flex-col + mt-auto */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-center">
                     {/* LÓGICA DE ROLES: Solo se muestra si es admin */}
                     {esAdmin && (
                         <>
                             {/* Card 1: Gestión de Usuarios */}
-                            <Col md={6} lg={3}>
-                                <Card className="h-100 shadow-sm border-0 text-center p-3 hvr-float">
-                                    <div className="py-4">
-                                        <i className="bi bi-file-person-fill text-primary" style={{ fontSize: '3.5rem' }}></i>
+                            <div className="group flex flex-col justify-between h-full rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/10 hover:border-cyan-400/45 p-6 text-center shadow-lg hover:shadow-cyan-950/40 transition-all duration-300 hover:-translate-y-1.5">
+                                <div className="flex flex-col items-center">
+                                    <div className="h-16 w-16 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-5 group-hover:scale-105 transition-transform duration-300">
+                                        <Users className="w-8 h-8" />
                                     </div>
-                                    <Card.Body>
-                                        <Card.Title className="fw-bold text-uppercase" style={{ fontSize: '0.9rem' }}>Gestión de Usuarios</Card.Title>
-                                        <Button variant="primary" className="mt-3 w-100" onClick={() => navigate('/usuarios')}>Entrar</Button>
-                                    </Card.Body>
-                                </Card>
-                            </Col>
+                                    <h5 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+                                        Gestión de Usuarios
+                                    </h5>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate('/usuarios')}
+                                    className="mt-auto w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500/80 to-indigo-600/80 hover:from-cyan-400/90 hover:to-indigo-500/90 border border-white/15 transition cursor-pointer"
+                                >
+                                    Entrar
+                                </button>
+                            </div>
 
                             {/* Card 2: Usuarios Eliminados */}
-                            <Col md={6} lg={3}>
-                                <Card className="h-100 shadow-sm border-0 text-center p-3 hvr-float">
-                                    <div className="py-4">
-                                        <i className="bi bi-person-x-fill text-danger" style={{ fontSize: '3.5rem' }}></i>
+                            <div className="group flex flex-col justify-between h-full rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/10 hover:border-rose-400/45 p-6 text-center shadow-lg hover:shadow-rose-950/40 transition-all duration-300 hover:-translate-y-1.5">
+                                <div className="flex flex-col items-center">
+                                    <div className="h-16 w-16 rounded-2xl bg-rose-500/10 border border-rose-400/25 flex items-center justify-center text-rose-400 mb-5 group-hover:scale-105 transition-transform duration-300">
+                                        <UserX className="w-8 h-8" />
                                     </div>
-                                    <Card.Body>
-                                        <Card.Title className="fw-bold text-uppercase" style={{ fontSize: '0.9rem' }}>Usuarios Eliminados</Card.Title>
-                                        <Button variant="danger" className="mt-3 w-100" onClick={() => navigate('/eliminados')}>Revisar</Button>
-                                    </Card.Body>
-                                </Card>
-                            </Col>
+                                    <h5 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+                                        Usuarios Eliminados
+                                    </h5>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate('/eliminados')}
+                                    className="mt-auto w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-rose-600/85 to-pink-600/85 hover:from-rose-500/95 hover:to-pink-500/95 border border-white/15 transition cursor-pointer"
+                                >
+                                    Revisar
+                                </button>
+                            </div>
 
                             {/* Card 3: Auditoría */}
-                            <Col md={6} lg={3}>
-                                <Card className="h-100 shadow-sm border-0 text-center p-3 hvr-float">
-                                    <div className="py-4">
-                                        <i className="bi bi-eye-fill text-info" style={{ fontSize: '3.5rem' }}></i>
+                            <div className="group flex flex-col justify-between h-full rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/10 hover:border-sky-400/45 p-6 text-center shadow-lg hover:shadow-sky-950/40 transition-all duration-300 hover:-translate-y-1.5">
+                                <div className="flex flex-col items-center">
+                                    <div className="h-16 w-16 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-300 mb-5 group-hover:scale-105 transition-transform duration-300">
+                                        <Eye className="w-8 h-8" />
                                     </div>
-                                    <Card.Body>
-                                        <Card.Title className="fw-bold text-uppercase" style={{ fontSize: '0.9rem' }}>Auditoría</Card.Title>
-                                        <Button variant="info" className="text-white mt-3 w-100" onClick={() => navigate('/auditoria')}>Ver Logs</Button>
-                                    </Card.Body>
-                                </Card>
-                            </Col>
+                                    <h5 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+                                        Auditoría
+                                    </h5>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate('/auditoria')}
+                                    className="mt-auto w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-sky-500/85 to-cyan-600/85 hover:from-sky-400/95 hover:to-cyan-500/95 border border-white/15 transition cursor-pointer"
+                                >
+                                    Ver Logs
+                                </button>
+                            </div>
                         </>
                     )}
 
                     {/* Card 4: Tareas (Visible para todos) */}
-                    <Col md={6} lg={3}>
-                        <Card className="h-100 shadow-sm border-0 text-center p-3 hvr-float border-primary" style={{ borderLeft: '4px solid' }}>
-                            <div className="py-4">
-                                <i className="bi bi-clipboard2-check text-success" style={{ fontSize: '3.5rem' }}></i>
+                    <div className="group flex flex-col justify-between h-full rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-white/10 border-l-4 border-l-emerald-400/70 hover:border-emerald-400/50 p-6 text-center shadow-lg hover:shadow-emerald-950/40 transition-all duration-300 hover:-translate-y-1.5">
+                        <div className="flex flex-col items-center">
+                            <div className="h-16 w-16 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-105 transition-transform duration-300">
+                                <ClipboardCheck className="w-8 h-8" />
                             </div>
-                            <Card.Body>
-                                <Card.Title className="fw-bold text-uppercase" style={{ fontSize: '0.9rem' }}>Tareas</Card.Title>
-                                <Button variant="success" className="mt-3 w-100" onClick={() => navigate('/tasks')}>Mis Tareas</Button>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                </Row>
-            </Container>
-
-            {/* FOOTER  */}
-            <footer className="pt-4 pb-4 mt-5 border-top bg-white">
-                <div className="container text-center">
-                    <div className="row">
-                        <div className="col-md-12">
-                            <h6 className="text-uppercase fw-bold mb-2 text-secondary" style={{ fontSize: '0.85rem', letterSpacing: '1px' }}>
-                                Sistema de Gestión de Tareas
-                            </h6>
-                            <p className="small mb-2 text-muted">
-                                <i className="bi bi-person-circle me-1"></i> Sesión:
-                                <span className="text-primary fw-semibold ms-1">{nombreUsuario || 'Invitado'}</span>
-                            </p>
+                            <h5 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+                                Tareas
+                            </h5>
                         </div>
+                        <button
+                            type="button"
+                            onClick={() => navigate('/tasks')}
+                            className="mt-auto w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600/85 to-teal-600/85 hover:from-emerald-500/95 hover:to-teal-500/95 border border-white/15 transition cursor-pointer"
+                        >
+                            Mis Tareas
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            {/* FOOTER */}
+            <footer className="relative z-10 mt-14 py-6 bg-slate-950/75 backdrop-blur-xl border-t border-white/10">
+                <div className="max-w-6xl mx-auto px-4 text-center">
+                    <h6 className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-2">
+                        Sistema de Gestión de Tareas
+                    </h6>
+
+                    <p className="text-xs text-slate-400 mb-3 inline-flex items-center justify-center gap-1.5">
+                        <UserCircle className="w-4 h-4 text-cyan-400" />
+                        <span>Sesión:</span>
+                        <span className="font-semibold text-cyan-300">
+                            {nombreUsuario || 'Invitado'}
+                        </span>
+                    </p>
+
+                    <div className="flex flex-wrap justify-center items-center gap-4 my-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+                            <Layers className="w-3.5 h-3.5 text-cyan-400" /> React
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+                            <Wind className="w-3.5 h-3.5 text-sky-400" /> Tailwind CSS
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+                            <Leaf className="w-3.5 h-3.5 text-emerald-400" /> Spring Boot
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+                            <Database className="w-3.5 h-3.5 text-indigo-400" /> MySQL
+                        </span>
                     </div>
 
-                    <div className="d-flex justify-content-center gap-3 mt-2">
-                        <small className="d-inline-flex align-items-center gap-1 text-muted">
-                            <i className="bi bi-bootstrap text-primary"></i> Bootstrap
-                        </small>
-                        <small className="d-inline-flex align-items-center gap-1 text-muted">
-                            <i className="bi bi-code-slash text-success"></i> React JS
-                        </small>
-                        <small className="d-inline-flex align-items-center gap-1 text-muted">
-                            <i className="bi bi-database-add text-info"></i> MySQL
-                        </small>
-
-                    </div>
-
-                    <p className="mt-3 mb-0" style={{ fontSize: '0.75rem', color: '#adb5bd' }}>
-                        © 2026 Cibertec - Examen Capítulo 5
+                    <p className="text-xs text-slate-500 mt-3 mb-0">
+                        © 2026 Sistema de Gestión de Tareas — Proyecto Full Stack
                     </p>
                 </div>
             </footer>

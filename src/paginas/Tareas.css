@@ -1,28 +1,25 @@
-/* Animación para los iconos de los botones */
-@keyframes vibrar {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    25% { transform: translate(1px, 1px) rotate(5deg); }
-    75% { transform: translate(-1px, 1px) rotate(-5deg); }
+/* Tareas.css */
+@keyframes vibrar-icono {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-2px) rotate(-12deg);
+  }
+  40% {
+    transform: translateX(2px) rotate(12deg);
+  }
+  60% {
+    transform: translateX(-2px) rotate(-10deg);
+  }
+  80% {
+    transform: translateX(2px) rotate(10deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
 }
 
-.btn-vibrar:hover i { 
-    display: inline-block; 
-    animation: vibrar 0.15s linear infinite; 
-    color: #dc3545; 
-}
-
-/* Estilo para tareas urgentes */
-.bg-urgencia, 
-.badge.bg-urgencia, 
-tr.bg-urgencia td { 
-    background-color: #ff4500 !important; 
-    color: white !important;
-    animation: parpadeo 1s infinite !important; 
-    box-shadow: 0 0 8px rgba(255, 69, 0, 0.7) !important;
-}
-
-@keyframes parpadeo { 
-    0% { opacity: 1; }
-    50% { opacity: 0.6; }
-    100% { opacity: 1; }
+.btn-vibrar:hover svg {
+  animation: vibrar-icono 0.35s linear infinite;
 }

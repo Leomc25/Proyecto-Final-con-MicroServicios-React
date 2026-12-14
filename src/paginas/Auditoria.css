@@ -1,0 +1,384 @@
+/* ========================================================
+   ESTILOS MODERNOS - PANEL DE AUDITORÍA (AUDITORIA.CSS)
+   ======================================================== */
+
+.audit-wrapper {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+}
+
+/* Navbar superior */
+.audit-navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Tarjetas KPI Superiores */
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* Chips de Filtro Rápido */
+.filter-chip {
+  border-radius: 20px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.filter-chip.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Tabla Estilo Stripe / Datadog */
+.audit-card-table {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.audit-table thead th {
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.audit-table tbody tr {
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.audit-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.audit-table td {
+  padding: 0.95rem 1rem;
+  vertical-align: middle;
+}
+
+/* Avatar de Usuario Dinámico */
+.user-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Badges Semánticos de Operación */
+.badge-status-auth {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.badge-status-danger {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.badge-status-task {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.badge-status-neutral {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+/* Monoespaciado para IDs y Métricas */
+.font-mono-tag {
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+}
+
+/* Barra de Latencia */
+.latency-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.latency-bar-bg {
+  flex-grow: 1;
+  max-width: 60px;
+  height: 5px;
+  background-color: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.latency-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* ========================================================
+   MODO OSCURO (DARK MODE) - PALETA SLATE / OBSERVABILITY
+   ======================================================== */
+
+.audit-wrapper.dark-mode {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+
+/* Navbar */
+.audit-wrapper.dark-mode .audit-navbar {
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+}
+
+.audit-wrapper.dark-mode .audit-navbar h6 {
+  color: #f9fafb;
+}
+
+.audit-wrapper.dark-mode .audit-navbar .text-muted {
+  color: #9ca3af !important;
+}
+
+/* Inputs de búsqueda */
+.audit-wrapper.dark-mode .form-control {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+.audit-wrapper.dark-mode .form-control::placeholder {
+  color: #6b7280;
+}
+
+.audit-wrapper.dark-mode .input-group-text {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #9ca3af;
+}
+
+/* Tarjetas KPI */
+.audit-wrapper.dark-mode .stat-card {
+  background: #111827;
+  border-color: #1f2937;
+  color: #f9fafb;
+}
+
+.audit-wrapper.dark-mode .stat-card .text-muted {
+  color: #9ca3af !important;
+}
+
+.audit-wrapper.dark-mode .stat-icon-box.bg-light {
+  background-color: #1f2937 !important;
+  color: #60a5fa !important;
+}
+
+.audit-wrapper.dark-mode .stat-icon-box.bg-danger-subtle {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.audit-wrapper.dark-mode .stat-icon-box.bg-success-subtle {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+.audit-wrapper.dark-mode .stat-icon-box.bg-info-subtle {
+  background-color: rgba(6, 182, 212, 0.15) !important;
+}
+
+/* Chips de Filtro */
+.audit-wrapper.dark-mode .filter-chip {
+  background: #111827;
+  border-color: #374151;
+  color: #9ca3af;
+}
+
+.audit-wrapper.dark-mode .filter-chip:hover {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+.audit-wrapper.dark-mode .filter-chip.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Tabla */
+.audit-wrapper.dark-mode .audit-card-table {
+  background: #111827;
+  border-color: #1f2937;
+}
+
+.audit-wrapper.dark-mode .audit-table thead th {
+  background-color: #161f30;
+  color: #9ca3af;
+  border-bottom: 1px solid #1f2937;
+}
+
+.audit-wrapper.dark-mode .audit-table tbody tr {
+  border-bottom: 1px solid #1f2937;
+}
+
+.audit-wrapper.dark-mode .audit-table tbody tr:hover {
+  background-color: #1a2234;
+}
+
+.audit-wrapper.dark-mode .audit-table td {
+  color: #e5e7eb;
+}
+
+/* Badges en modo oscuro */
+.audit-wrapper.dark-mode .badge-status-auth {
+  background-color: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+.audit-wrapper.dark-mode .badge-status-danger {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.audit-wrapper.dark-mode .badge-status-task {
+  background-color: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+}
+
+.audit-wrapper.dark-mode .badge-status-neutral {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #9ca3af;
+}
+
+.audit-wrapper.dark-mode .latency-bar-bg {
+  background-color: #374151;
+}
+
+/* Botón de Dark Mode Switch */
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.audit-wrapper.dark-mode .theme-toggle-btn {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f59e0b;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Corrección de fondo para tablas Bootstrap en Modo Oscuro */
+.audit-wrapper.dark-mode .audit-table {
+  --bs-table-bg: transparent !important;
+  --bs-table-color: #f1f5f9 !important;
+  --bs-table-hover-bg: #1e293b !important;
+  --bs-table-hover-color: #ffffff !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+.audit-wrapper.dark-mode .audit-table thead th {
+  background-color: #0f172a !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+.audit-wrapper.dark-mode .audit-table tbody tr {
+  background-color: #111827 !important;
+  border-bottom: 1px solid #1f2937 !important;
+}
+
+.audit-wrapper.dark-mode .audit-table tbody tr:hover td {
+  background-color: #1e293b !important;
+}
+
+.audit-wrapper.dark-mode .audit-table td {
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  border-bottom: 1px solid #1f2937 !important;
+}
+
+/* Ajuste de contraste para textos en modo oscuro */
+.audit-wrapper.dark-mode .audit-table td .fw-bold {
+  color: #ffffff !important;
+}
+
+.audit-wrapper.dark-mode .audit-table td .text-muted {
+  color: #94a3b8 !important;
+}
